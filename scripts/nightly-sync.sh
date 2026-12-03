@@ -85,6 +85,8 @@ export EMBED_FLUSH_EVERY="${EMBED_FLUSH_EVERY:-16}"
 export EMBED_INTRA_OP_THREADS="${EMBED_INTRA_OP_THREADS:-1}"
 export EMBED_INTER_OP_THREADS="${EMBED_INTER_OP_THREADS:-1}"
 run_step "embed" nice -n 19 ionice -c3 npm run --silent embed:isolated
+# Embedding appends small fragments; merge them so search stays fast.
+run_step "compact" nice -n 19 ionice -c3 npm run --silent compact
 
 # Hygiene: keep only the last 30 daily logs.
 find "$LOG_DIR" -maxdepth 1 -type f -name 'sync-*.log' -mtime +30 -delete 2>/dev/null || true
