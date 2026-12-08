@@ -19,7 +19,8 @@
     "prep:people": "tsx src/prep-people.ts",
     "prep:calls": "tsx src/prep-calls.ts",
     "prep:companies": "tsx src/prep-companies.ts",
-    "apply-labels": "tsx src/apply-labels.ts"
+    "apply-labels": "tsx src/apply-labels.ts",
+    "add:external": "tsx src/add-external.ts"
   },
   "dependencies": {
     "@lancedb/lancedb": "^0.27.2",

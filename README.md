@@ -92,6 +92,16 @@ Fathom REST API
 
 **Nightly sync:** `scripts/nightly-sync.sh` + `scripts/fathom-sync.service` (systemd user unit). Set `Environment=FATHOM_DATA_ROOT=...` in the service file.
 
+**Calls from outside your Fathom account** (a colleague's recording, a pasted transcript, a recap email):
+
+```sh
+npm run add:external -- path/to/spec.json [--dry-run] [--no-index]
+```
+
+The spec names the title, start and end, invitees, recorder, and where the original lives, plus a summary, a transcript file, or both. The full format is in the header of [`src/add-external.ts`](src/add-external.ts).
+
+The command gives the call a synthetic id (`99MMDDNNN`), writes `data/raw/<id>.json`, and appends a recovery pointer to `config/external-sources.yml`. Then it runs transform and embed. It refuses a second import of the same `source_url`, and it won't run unless `FATHOM_DATA_ROOT` is set, so call data can't land in this repo.
+
 ---
 
 ## MCP tools

@@ -446,6 +446,13 @@ function main() {
     const meeting: Meeting = JSON.parse(
       readFileSync(join(RAW_DIR, file), "utf-8")
     );
+    // An invitee with no email (seen in hand-built imports) would crash every
+    // email-keyed step below, so drop it here, once, with a warning.
+    const withEmail = meeting.calendar_invitees.filter((inv) => inv.email);
+    if (withEmail.length < meeting.calendar_invitees.length) {
+      console.warn(`  ${meeting.recording_id}: skipped ${meeting.calendar_invitees.length - withEmail.length} invitee(s) with no email`);
+      meeting.calendar_invitees = withEmail;
+    }
     allMeetings.set(meeting.recording_id, meeting);
 
     for (const inv of meeting.calendar_invitees) {
